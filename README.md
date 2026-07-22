@@ -4,6 +4,10 @@
 
 # Pay Relay Hub
 
+<p align="center">
+  <img src="img-show/showoff.png" width="800" alt="Pay Relay Hub Showcase">
+</p>
+
 Pay Relay Hub adalah aplikasi Android berbasis React Native yang dirancang untuk menangkap notifikasi (seperti dari E-Wallet, mutasi bank, atau aplikasi PPOB) dan meneruskannya (relay) secara otomatis ke Webhook server Anda. Aplikasi ini dirancang berjalan di latar belakang (Background Service) menggunakan *Android Notification Listener Service*, sehingga sistem tetap memantau masuknya transaksi walaupun aplikasi tidak sedang dibuka di layar.
 
 ## Fitur Utama
