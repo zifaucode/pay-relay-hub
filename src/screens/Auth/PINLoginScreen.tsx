@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, Alert } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-native';
+import { CustomAlert as Alert } from '../../components/CustomAlert';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -76,7 +77,7 @@ const PINLoginScreen: React.FC<Props> = ({ navigation }) => {
           <View key={rowIndex} style={styles.numpadRow}>
             {row.map((key, colIndex) => {
               if (key === '') {
-                return <View key={colIndex} style={styles.numpadButton} />;
+                return <View key={colIndex} style={styles.numpadButtonEmpty} />;
               }
               if (key === 'DEL') {
                 return (
@@ -181,12 +182,23 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   numpadButton: {
-    width: 75,
-    height: 75,
-    borderRadius: 37.5,
-    backgroundColor: '#F0FDF4',
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+    elevation: 3,
+    borderWidth: 1,
+    borderColor: '#F1F5F9',
+  },
+  numpadButtonEmpty: {
+    width: 80,
+    height: 80,
   },
   numpadText: {
     fontSize: 28,

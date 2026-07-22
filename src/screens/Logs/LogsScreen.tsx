@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, FlatList, TouchableOpacity, Alert, RefreshControl } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, FlatList, TouchableOpacity, RefreshControl } from 'react-native';
+import { CustomAlert as Alert } from '../../components/CustomAlert';
 import { getDBConnection } from '../../utils/database';
 
 const LogsScreen = () => {
@@ -19,8 +20,8 @@ const LogsScreen = () => {
         }
       }
       setLogs(loadedLogs as any);
-    } catch (e) {
-      console.error('Failed to load logs', e);
+    } catch (e: any) {
+      console.log('Belum ada data log', e.message);
     } finally {
       setRefreshing(false);
     }
@@ -78,10 +79,23 @@ const LogsScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Riwayat Log</Text>
-        <TouchableOpacity onPress={handleClearLogs} activeOpacity={0.7}>
-          <Text style={[styles.clearText, logs.length === 0 && { color: '#94A3B8' }]}>Clear</Text>
-        </TouchableOpacity>
+        {/* Dekorasi Ombak Melengkung */}
+        <View style={styles.headerDecoration1} />
+        <View style={styles.headerDecoration2} />
+        <View style={styles.headerDecoration3} />
+        
+        <Text style={styles.title}>Logs</Text>
+        {logs.length > 0 ? (
+          <TouchableOpacity onPress={handleClearLogs} activeOpacity={0.7} style={styles.clearBtn}>
+            <Text style={styles.clearIcon}>🗑️</Text>
+            <Text style={styles.clearText}>Clear</Text>
+          </TouchableOpacity>
+        ) : (
+          <View style={[styles.clearBtn, { backgroundColor: '#E2E8F0', elevation: 0 }]}>
+            <Text style={[styles.clearIcon, { opacity: 0.5 }]}>🗑️</Text>
+            <Text style={[styles.clearText, { color: '#94A3B8' }]}>Clear</Text>
+          </View>
+        )}
       </View>
       <FlatList
         data={logs}
@@ -104,9 +118,26 @@ const LogsScreen = () => {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F8FAFC' },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 20, backgroundColor: '#FFFFFF', borderBottomWidth: 1, borderBottomColor: '#E2E8F0' },
-  title: { fontSize: 24, fontWeight: '800', color: '#1E293B' },
-  clearText: { color: '#EF4444', fontWeight: '600', fontSize: 16 },
+  header: { 
+    flexDirection: 'row', 
+    justifyContent: 'space-between', 
+    alignItems: 'center', 
+    paddingHorizontal: 24, 
+    paddingTop: 12, 
+    paddingBottom: 16, 
+    backgroundColor: '#0D9488',
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+    overflow: 'hidden',
+    position: 'relative'
+  },
+  headerDecoration1: { position: 'absolute', width: 250, height: 250, borderRadius: 125, backgroundColor: 'rgba(255, 255, 255, 0.1)', top: -80, right: -80 },
+  headerDecoration2: { position: 'absolute', width: 180, height: 180, borderRadius: 90, backgroundColor: 'rgba(255, 255, 255, 0.08)', top: 40, right: -50 },
+  headerDecoration3: { position: 'absolute', width: 350, height: 350, borderRadius: 175, backgroundColor: 'rgba(255, 255, 255, 0.04)', top: -150, right: 30 },
+  title: { fontSize: 24, fontWeight: '800', color: '#FFFFFF', zIndex: 1 },
+  clearBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', paddingHorizontal: 14, paddingVertical: 6, borderRadius: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.15, shadowRadius: 3, elevation: 3, zIndex: 1 },
+  clearIcon: { fontSize: 16, marginRight: 6 },
+  clearText: { color: '#EF4444', fontWeight: '800', fontSize: 14 },
   listContainer: { padding: 16, paddingBottom: 100 },
   logCard: { backgroundColor: '#FFFFFF', padding: 16, borderRadius: 12, marginBottom: 12, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 4, elevation: 1 },
   logHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },

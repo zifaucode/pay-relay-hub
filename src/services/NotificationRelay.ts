@@ -15,8 +15,22 @@ export const headlessNotificationListener = async ({ notification }: any) => {
                 }
             } catch (e) { }
 
-            // Cek apakah notifikasi yang masuk package name nya sama dengan yang dicari
-            if (savedPackage && savedUrl && notification.app === savedPackage) {
+            let targetPackages: string[] = [];
+            try {
+                if (savedPackage) {
+                    const parsed = JSON.parse(savedPackage);
+                    if (Array.isArray(parsed)) {
+                        targetPackages = parsed;
+                    } else {
+                        targetPackages = [savedPackage];
+                    }
+                }
+            } catch (e) {
+                if (savedPackage) targetPackages = [savedPackage];
+            }
+
+            // Cek apakah notifikasi yang masuk package name nya ada di dalam list yang dicari
+            if (targetPackages.length > 0 && savedUrl && targetPackages.includes(notification.app)) {
                 let httpStatus = 500;
                 
                 try {

@@ -30,11 +30,25 @@ Pastikan komputer (PC/Laptop) Anda sudah memiliki komponen *development* berikut
    npm install --legacy-peer-deps
    ```
 
-3. **Jalankan Aplikasi ke Emulator / Perangkat Android Asli**
-   Pastikan perangkat Anda terhubung (via USB Debugging) atau buka Android Emulator, lalu jalankan:
-   ```bash
-   npx react-native run-android
-   ```
+3. **Proses Debugging (Menjalankan Aplikasi)**
+   
+   **Opsi A: Menggunakan Emulator Android**
+   - Buka **Android Studio**.
+   - Buka menu **Device Manager** dan jalankan (Start) salah satu *Virtual Device* (Emulator) Anda.
+   - Setelah emulator menyala dan tampil di layar, jalankan perintah berikut di terminal:
+     ```bash
+     npm run android
+     ```
+
+   **Opsi B: Menggunakan Perangkat Asli (USB Debugging)**
+   - Aktifkan **Developer Options** di pengaturan HP Android Anda.
+   - Aktifkan **USB Debugging**.
+   - Sambungkan HP ke PC/Laptop menggunakan kabel USB (dan izinkan akses *RSA key* di layar HP).
+   - Pastikan perangkat terdeteksi dengan mengetikkan `adb devices` di terminal.
+   - Setelah statusnya *device*, jalankan perintah:
+     ```bash
+     npm run android
+     ```
    
 4. **Cara Build APK Debug Manual (Opsional)**
    Jika Anda ingin mem-build file mentah `.apk` langsung:
@@ -43,6 +57,14 @@ Pastikan komputer (PC/Laptop) Anda sudah memiliki komponen *development* berikut
    ./gradlew assembleDebug
    ```
    Hasil APK bisa Anda temukan di: `android/app/build/outputs/apk/debug/app-debug.apk`
+
+5. **Cara Build APK Release (Untuk Produksi)**
+   Untuk menghasilkan file APK yang jauh lebih cepat, stabil, dan siap digunakan sehari-hari:
+   ```bash
+   cd android
+   ./gradlew assembleRelease
+   ```
+   Hasil APK Release bisa Anda temukan di: `android/app/build/outputs/apk/release/app-release.apk`
 
 ## Format Payload Webhook
 Setiap kali aplikasi berhasil menangkap notifikasi, sistem akan meluncurkan `HTTP POST` ke URL yang Anda tentukan di menu "Webhook Setup" dengan *body* (JSON) format berikut:
