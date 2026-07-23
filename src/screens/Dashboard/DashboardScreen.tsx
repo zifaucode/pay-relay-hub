@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, Image } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, Image, RefreshControl } from 'react-native';
 import { CustomAlert as Alert } from '../../components/CustomAlert';
 import RNAndroidNotificationListener from 'react-native-android-notification-listener';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -10,6 +10,7 @@ const DashboardScreen = ({ navigation }: any) => {
   const [isServiceActive, setIsServiceActive] = useState(false);
   const [stats, setStats] = useState({ totalSukses: '00', totalDiteruskan: '00', webhookUrl: '' });
   const [recentActivities, setRecentActivities] = useState<any[]>([]);
+  const [refreshing, setRefreshing] = useState(false);
 
   const loadData = useCallback(async () => {
     try {
@@ -53,6 +54,12 @@ const DashboardScreen = ({ navigation }: any) => {
       console.log('Menunggu inisialisasi data...', e.message);
     }
   }, []);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await loadData();
+    setRefreshing(false);
+  }, [loadData]);
 
   useEffect(() => {
     setIsServiceActive(isServiceRunning());
@@ -100,7 +107,11 @@ const DashboardScreen = ({ navigation }: any) => {
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={styles.scrollContainer} showsVerticalScrollIndicator={false}>
+      <ScrollView 
+        contentContainerStyle={styles.scrollContainer} 
+        showsVerticalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#0D9488']} />}
+      >
         
         {/* CARD STATUS JEMBATAN */}
         <View style={styles.statusCard}>

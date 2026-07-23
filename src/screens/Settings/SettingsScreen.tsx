@@ -31,6 +31,29 @@ const SettingsScreen = ({ navigation }: any) => {
     }
   };
 
+  const handleDndAccess = async () => {
+    try {
+      const isGranted = await NativeModules.BatteryOptModule.isDndAccessGranted();
+      if (isGranted) {
+        Alert.alert('Aman!', 'Akses Jangan Ganggu (DND) sudah diberikan. Aplikasi dapat membaca notifikasi bahkan saat mode DND aktif.');
+      } else {
+        Alert.alert(
+          'Akses DND Diperlukan',
+          'Untuk membaca notifikasi saat mode Jangan Ganggu (Do Not Disturb) aktif, izinkan Akses DND di pengaturan.',
+          [
+            { text: 'Batal', style: 'cancel' },
+            {
+              text: 'Buka Pengaturan',
+              onPress: () => NativeModules.BatteryOptModule.requestDndAccess()
+            }
+          ]
+        );
+      }
+    } catch (e) {
+      Alert.alert('Info', 'Fitur DND tidak didukung di perangkat ini.');
+    }
+  };
+
   const handleReset = () => {
     Alert.alert(
       'Reset Aplikasi?',
@@ -162,6 +185,14 @@ const SettingsScreen = ({ navigation }: any) => {
             <View style={styles.menuItemLeft}>
               <Image source={require('../../assets/images/icon_settings.webp')} style={styles.menuIconImage} />
               <Text style={styles.menuText}>Izin Baterai (Wajib)</Text>
+            </View>
+            <Text style={styles.menuArrow}>›</Text>
+          </TouchableOpacity>
+          <View style={styles.divider} />
+          <TouchableOpacity style={styles.menuItem} onPress={handleDndAccess}>
+            <View style={styles.menuItemLeft}>
+              <Image source={require('../../assets/images/icon_settings.webp')} style={styles.menuIconImage} />
+              <Text style={styles.menuText}>Akses DND (opsional)</Text>
             </View>
             <Text style={styles.menuArrow}>›</Text>
           </TouchableOpacity>

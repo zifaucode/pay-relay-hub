@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { View, Text, StyleSheet, FlatList, Dimensions, TouchableOpacity, SafeAreaView, Animated } from 'react-native';
+import { View, Text, StyleSheet, FlatList, Dimensions, TouchableOpacity, SafeAreaView, Animated, Image } from 'react-native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 const { width } = Dimensions.get('window');
@@ -9,25 +9,25 @@ const SLIDES = [
     id: '1',
     title: 'Asisten Pembayaran',
     description: 'Menjadi asisten anda dalam melaporkan status pembayaran.',
-    icon: '💬',
+    image: require('../../assets/images/onboarding_assistant.webp'),
   },
   {
     id: '2',
     title: 'Relay Otomatis',
     description: 'Sebagai penerus pesan status pembayaran ke aplikasi / website mu.',
-    icon: '🚀',
+    image: require('../../assets/images/onboarding_relay.webp'),
   },
   {
     id: '3',
     title: 'Aman & Nyaman',
     description: 'Mudah digunakan, aman, dan nyaman dalam satu genggaman.',
-    icon: '🛡️',
+    image: require('../../assets/images/onboarding_security.webp'),
   },
   {
     id: '4',
     title: 'Siap Digunakan',
     description: 'Mulai memudahkan pekerjaanmu dengan PayRelayHub.',
-    icon: '✨',
+    image: require('../../assets/images/onboarding_ready.webp'),
   }
 ];
 
@@ -67,7 +67,7 @@ const OnboardingScreen: React.FC<Props> = ({ navigation }) => {
     return (
       <View style={styles.slide}>
         <View style={styles.iconContainer}>
-          <Text style={styles.iconText}>{item.icon}</Text>
+          <Image source={item.image} style={styles.onboardingImage} />
         </View>
         <View style={styles.textContainer}>
           <Text style={styles.title}>{item.title}</Text>
@@ -148,18 +148,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   iconContainer: {
-    width: width * 0.6,
-    height: width * 0.6,
-    backgroundColor: '#F0FDF4',
-    borderRadius: width * 0.3,
+    width: width * 0.7,
+    height: width * 0.7,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 40,
-    borderWidth: 2,
-    borderColor: '#2DD4BF',
   },
-  iconText: {
-    fontSize: 80,
+  onboardingImage: {
+    width: '100%',
+    height: '100%',
+    resizeMode: 'contain',
   },
   textContainer: {
     alignItems: 'center',
