@@ -38,11 +38,10 @@ Dibangun dengan arsitektur *Background Service* yang tangguh, sistem akan terus 
 Perekaman langsung navigasi fitur aplikasi dalam balutan *Clinical Minimalist UI*:
 
 <div align="center">
-  <video src="https://github.com/user-attachments/assets/pay-relay-hub-demo.mp4" width="800" controls>
-    <a href="img-show/demo.mp4">Klik di sini untuk mengunduh/melihat Video Demo</a>
+  <video src="https://raw.githubusercontent.com/zifaucode/pay-relay-hub/main/img-show/demo.mp4" width="800" controls="controls" muted="muted" loop="loop">
   </video>
   <br/>
-  <i>Jika video tidak berputar otomatis, klik tautan di atas untuk melihat <code>img-show/demo.mp4</code>.</i>
+  <i>Jika video tidak muncul, <a href="https://github.com/zifaucode/pay-relay-hub/raw/main/img-show/demo.mp4">klik di sini untuk menonton Video Demo</a>.</i>
 </div>
 
 ---
