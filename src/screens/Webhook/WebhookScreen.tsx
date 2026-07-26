@@ -78,7 +78,7 @@ const WebhookScreen = () => {
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={styles.scrollContainer} keyboardShouldPersistTaps="handled">
           <ImageBackground 
-            source={require('../../assets/images/header_bg.png')} 
+            source={require('../../assets/images/header_bg.jpg')} 
             style={styles.header}
             imageStyle={styles.headerImage}
           >

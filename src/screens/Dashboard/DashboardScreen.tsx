@@ -105,7 +105,7 @@ const DashboardScreen = ({ navigation }: any) => {
     <SafeAreaView style={styles.container}>
       {/* HEADER (APP BAR) */}
       <ImageBackground 
-        source={require('../../assets/images/header_bg.png')} 
+        source={require('../../assets/images/header_bg.jpg')} 
         style={styles.header}
         imageStyle={styles.headerImage}
       >
@@ -145,7 +145,7 @@ const DashboardScreen = ({ navigation }: any) => {
         <View style={styles.statsRow}>
           {/* Box Kiri: Total Sukses */}
           <ImageBackground 
-            source={require('../../assets/images/card_bg.png')} 
+            source={require('../../assets/images/card_bg.jpg')} 
             style={styles.statBox} 
             imageStyle={styles.statBoxImage}
           >
@@ -155,7 +155,7 @@ const DashboardScreen = ({ navigation }: any) => {
 
           {/* Box Kanan: Diteruskan */}
           <ImageBackground 
-            source={require('../../assets/images/card_bg.png')} 
+            source={require('../../assets/images/card_bg.jpg')} 
             style={styles.statBox}
             imageStyle={styles.statBoxImage}
           >

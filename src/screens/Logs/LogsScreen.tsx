@@ -79,7 +79,7 @@ const LogsScreen = () => {
   return (
     <SafeAreaView style={styles.container}>
       <ImageBackground 
-        source={require('../../assets/images/header_bg.png')} 
+        source={require('../../assets/images/header_bg.jpg')} 
         style={styles.header}
         imageStyle={styles.headerImage}
       >
