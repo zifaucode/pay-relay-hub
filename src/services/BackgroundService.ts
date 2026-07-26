@@ -19,7 +19,7 @@ const options = {
         name: 'ic_launcher',
         type: 'mipmap',
     },
-    color: '#0D9488',
+    color: '#4fbab3',
     parameters: {
         delay: 1000,
     },

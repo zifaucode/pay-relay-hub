@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, TextInput, TouchableOpacity, SafeAreaView, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, TextInput, TouchableOpacity, SafeAreaView, KeyboardAvoidingView, Platform, ScrollView, ImageBackground } from 'react-native';
 import { CustomAlert as Alert } from '../../components/CustomAlert';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import AppPickerModal from '../../components/AppPickerModal';
@@ -77,14 +77,13 @@ const WebhookScreen = () => {
     <SafeAreaView style={styles.container}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={styles.scrollContainer} keyboardShouldPersistTaps="handled">
-          <View style={styles.header}>
-            {/* Dekorasi Ombak Melengkung */}
-            <View style={styles.headerDecoration1} />
-            <View style={styles.headerDecoration2} />
-            <View style={styles.headerDecoration3} />
-            
+          <ImageBackground 
+            source={require('../../assets/images/header_bg.png')} 
+            style={styles.header}
+            imageStyle={styles.headerImage}
+          >
             <Text style={styles.title}>Webhook</Text>
-          </View>
+          </ImageBackground>
 
           <View style={styles.formContainer}>
             <Text style={styles.label}>Target Package Name *</Text>
@@ -169,55 +168,56 @@ const WebhookScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#FFFFFF',
   },
   scrollContainer: {
     paddingBottom: 20,
   },
   header: {
     paddingHorizontal: 24,
-    paddingTop: 12,
-    paddingBottom: 16,
-    backgroundColor: '#0D9488',
-    borderBottomLeftRadius: 24,
-    borderBottomRightRadius: 24,
+    paddingTop: 16,
+    paddingBottom: 24,
+    backgroundColor: '#F0F9F9',
+    borderBottomLeftRadius: 30,
+    borderBottomRightRadius: 30,
     overflow: 'hidden',
-    position: 'relative',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.03,
+    shadowRadius: 10,
+    elevation: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  headerDecoration1: { position: 'absolute', width: 250, height: 250, borderRadius: 125, backgroundColor: 'rgba(255, 255, 255, 0.1)', top: -80, right: -80 },
-  headerDecoration2: { position: 'absolute', width: 180, height: 180, borderRadius: 90, backgroundColor: 'rgba(255, 255, 255, 0.08)', top: 40, right: -50 },
-  headerDecoration3: { position: 'absolute', width: 350, height: 350, borderRadius: 175, backgroundColor: 'rgba(255, 255, 255, 0.04)', top: -150, right: 30 },
+  headerImage: {
+    opacity: 0.25,
+  },
   title: {
-    fontSize: 24,
-    fontWeight: '800',
-    color: '#FFFFFF',
-    zIndex: 1,
-  },
-  subtitle: {
-    fontSize: 14,
-    color: '#F0FDF4',
-    opacity: 0.9,
-    lineHeight: 20,
+    fontSize: 22,
+    fontWeight: '600',
+    color: '#0F172A',
+    textAlign: 'center',
   },
   formContainer: {
     padding: 24,
   },
   label: {
-    fontSize: 14,
+    fontSize: 12,
     fontWeight: '600',
-    color: '#334155',
-    marginBottom: 10,
-    marginTop: 20,
-    letterSpacing: 0.3,
+    color: '#64748B',
+    marginBottom: 8,
+    marginTop: 24,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
   },
   input: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FAFAFA',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 12,
+    borderColor: '#F1F5F9',
+    borderRadius: 8,
     padding: 16,
-    fontSize: 15,
-    color: '#334155',
+    fontSize: 14,
+    color: '#0F172A',
   },
   addPackageRow: {
     flexDirection: 'row',
@@ -230,12 +230,12 @@ const styles = StyleSheet.create({
     borderRightWidth: 0,
   },
   searchAppButton: {
-    backgroundColor: '#0D9488',
+    backgroundColor: '#4fbab3',
     paddingHorizontal: 16,
     justifyContent: 'center',
     alignItems: 'center',
-    borderTopRightRadius: 12,
-    borderBottomRightRadius: 12,
+    borderTopRightRadius: 8,
+    borderBottomRightRadius: 8,
   },
   searchAppButtonText: {
     color: '#FFFFFF',
@@ -245,28 +245,28 @@ const styles = StyleSheet.create({
   chipContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    marginTop: 14,
+    marginTop: 16,
   },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F0FDFA',
+    backgroundColor: '#FFFFFF',
     paddingVertical: 8,
     paddingHorizontal: 12,
-    borderRadius: 20,
+    borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#CCFBF1',
+    borderColor: '#F1F5F9',
     marginRight: 8,
     marginBottom: 8,
   },
   chipText: {
     fontSize: 13,
-    color: '#0D9488',
+    color: '#0F172A',
     fontWeight: '500',
     marginRight: 8,
   },
   chipRemove: {
-    backgroundColor: '#99F6E4',
+    backgroundColor: '#F1F5F9',
     width: 20,
     height: 20,
     borderRadius: 10,
@@ -274,42 +274,35 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   chipRemoveText: {
-    color: '#0D9488',
+    color: '#64748B',
     fontSize: 10,
     fontWeight: '800',
   },
   textArea: {
-    height: 100,
+    height: 120,
     textAlignVertical: 'top',
   },
   helperText: {
-    fontSize: 13,
-    color: '#64748B',
+    fontSize: 12,
+    color: '#94A3B8',
     marginTop: 8,
-    marginLeft: 4,
-    letterSpacing: 0.2,
   },
   footer: {
     padding: 24,
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
-    borderTopColor: '#E2E8F0',
+    borderTopColor: '#F1F5F9',
   },
   saveButton: {
-    backgroundColor: '#0D9488',
+    backgroundColor: '#4fbab3',
     paddingVertical: 16,
-    borderRadius: 14,
+    borderRadius: 8,
     alignItems: 'center',
-    shadowColor: '#0F766E',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    elevation: 4,
   },
   saveButtonText: {
     color: '#FFFFFF',
     fontSize: 16,
-    fontWeight: 'bold',
+    fontWeight: '700',
   },
 });
 

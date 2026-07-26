@@ -22,6 +22,7 @@
 Dibangun dengan arsitektur *Background Service* yang tangguh, sistem akan terus memantau masuknya transaksi walaupun aplikasi tidak sedang dibuka atau ketika layar ponsel mati.
 
 ## Daftar Isi
+- [Demo Aplikasi](#-demo-aplikasi)
 - [Fitur Unggulan](#-fitur-unggulan)
 - [Cuplikan Layar (Screenshots)](#-cuplikan-layar-screenshots)
 - [Audit Keamanan & Privasi (Security Audit)](#-audit-keamanan--privasi-security-audit)
@@ -32,13 +33,28 @@ Dibangun dengan arsitektur *Background Service* yang tangguh, sistem akan terus 
 
 ---
 
+## Demo Aplikasi
+
+Perekaman langsung navigasi fitur aplikasi dalam balutan *Clinical Minimalist UI*:
+
+<div align="center">
+  <video src="https://github.com/user-attachments/assets/pay-relay-hub-demo.mp4" width="800" controls>
+    <a href="img-show/demo.mp4">Klik di sini untuk mengunduh/melihat Video Demo</a>
+  </video>
+  <br/>
+  <i>Jika video tidak berputar otomatis, klik tautan di atas untuk melihat <code>img-show/demo.mp4</code>.</i>
+</div>
+
+---
+
 ## Fitur Unggulan
 
+- **Clinical Minimalist UI** - Antarmuka (UI) didesain ulang dengan gaya bersih, modern, elegan, dan sangat ringan, memberikan pengalaman navigasi yang intuitif.
 - **Keamanan PIN Terintegrasi** - Mengamankan akses menu konfigurasi Webhook menggunakan sistem PIN dan *Numpad* kustom untuk menghindari modifikasi tidak sah.
 - **Persistent Background Listener** - Memanfaatkan *Headless JS* untuk mendengarkan notifikasi secara terus menerus, didukung dengan *Battery Optimization Bypass*.
 - **Webhook Relay Cerdas** - Meneruskan payload notifikasi **hanya** dari aplikasi target (berdasarkan *Package Name*) secara otomatis (*Real-Time*) melalui `HTTP POST`.
 - **Riwayat Log via SQLite** - Mencatat seluruh log keberhasilan (`HTTP 200 OK`) dan kegagalan (*Network Error*) langsung ke dalam database SQLite internal (*offline*).
-- **Dashboard Statistik** - Memantau status tangkapan dan relay *Webhook* harian dalam desain antarmuka (UI) yang estetik dan dilengkapi fitur *Pull-to-Refresh*.
+- **Dashboard Statistik** - Memantau status tangkapan dan relay *Webhook* harian dalam desain antarmuka yang estetik dan dilengkapi fitur *Pull-to-Refresh*.
 - **Do Not Disturb (DND) Access** - Aplikasi tetap mampu membaca dan memproses notifikasi penting bahkan saat ponsel berada dalam mode Jangan Ganggu.
 
 ---

@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     height: 70, 
     backgroundColor: '#FFFFFF', 
     borderTopWidth: 1, 
-    borderTopColor: '#E2E8F0', 
+    borderTopColor: '#F1F5F9', 
     alignItems: 'center', 
     justifyContent: 'space-between', 
     paddingHorizontal: 16 
@@ -83,11 +83,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center', 
     paddingVertical: 10, 
     paddingHorizontal: 14, 
-    borderRadius: 16,
+    borderRadius: 8,
     flex: 1
   },
   tabItemFocused: { 
-    backgroundColor: '#F0FDFA', // Soft teal background instead of solid cyan so white image doesn't look like a box
+    backgroundColor: '#FFFFFF', 
   },
   tabIconImage: {
     width: 28,
@@ -97,11 +97,12 @@ const styles = StyleSheet.create({
   },
   tabLabel: { 
     fontSize: 11, 
-    color: '#64748B', 
-    fontWeight: '700' 
+    color: '#94A3B8', 
+    fontWeight: '600' 
   },
   textFocused: { 
-    color: '#0D9488' 
+    color: '#4fbab3',
+    fontWeight: '700'
   },
 });
 

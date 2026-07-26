@@ -38,13 +38,7 @@ const RootNavigator = () => {
   if (initialRoute === null) {
     return (
       <View style={styles.splashContainer}>
-        <StatusBar backgroundColor="#E2E8F0" barStyle="dark-content" />
-        {/* Dekorasi Ombak/Lingkaran */}
-        <View style={styles.decorativeCircle1} />
-        <View style={styles.decorativeCircle2} />
-        <View style={styles.decorativeCircle3} />
-        <View style={styles.decorativeCircle4} />
-
+        <StatusBar backgroundColor="#FFFFFF" barStyle="dark-content" />
         <View style={styles.logoContainer}>
           <Image 
             source={require('../assets/images/logo_transparent.png')} 
@@ -72,51 +66,9 @@ export default RootNavigator;
 const styles = StyleSheet.create({
   splashContainer: {
     flex: 1,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',
-    position: 'relative',
-    overflow: 'hidden'
-  },
-  decorativeCircle1: {
-    position: 'absolute',
-    top: -100,
-    right: -100,
-    width: 350,
-    height: 350,
-    borderRadius: 175,
-    backgroundColor: '#0D9488',
-    opacity: 0.08,
-  },
-  decorativeCircle2: {
-    position: 'absolute',
-    bottom: -150,
-    left: -100,
-    width: 300,
-    height: 300,
-    borderRadius: 150,
-    backgroundColor: '#0D9488',
-    opacity: 0.08,
-  },
-  decorativeCircle3: {
-    position: 'absolute',
-    top: '20%',
-    left: '10%',
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: '#0D9488',
-    opacity: 0.1,
-  },
-  decorativeCircle4: {
-    position: 'absolute',
-    bottom: '25%',
-    right: '15%',
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: '#0D9488',
-    opacity: 0.06,
   },
   logoContainer: {
     alignItems: 'center',
@@ -124,12 +76,12 @@ const styles = StyleSheet.create({
   logoImage: {
     width: 150,
     height: 75,
-    tintColor: '#0D9488',
+    tintColor: '#4fbab3',
   },
   logoText: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#0D9488',
+    color: '#4fbab3',
     marginTop: 8,
     letterSpacing: 2,
   }

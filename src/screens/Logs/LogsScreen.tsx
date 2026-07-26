@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, FlatList, TouchableOpacity, RefreshControl } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, FlatList, TouchableOpacity, RefreshControl, ImageBackground } from 'react-native';
 import { CustomAlert as Alert } from '../../components/CustomAlert';
 import { getDBConnection } from '../../utils/database';
 
@@ -78,31 +78,28 @@ const LogsScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        {/* Dekorasi Ombak Melengkung */}
-        <View style={styles.headerDecoration1} />
-        <View style={styles.headerDecoration2} />
-        <View style={styles.headerDecoration3} />
-        
+      <ImageBackground 
+        source={require('../../assets/images/header_bg.png')} 
+        style={styles.header}
+        imageStyle={styles.headerImage}
+      >
         <Text style={styles.title}>Logs</Text>
         {logs.length > 0 ? (
           <TouchableOpacity onPress={handleClearLogs} activeOpacity={0.7} style={styles.clearBtn}>
-            <Text style={styles.clearIcon}>🗑️</Text>
             <Text style={styles.clearText}>Clear</Text>
           </TouchableOpacity>
         ) : (
-          <View style={[styles.clearBtn, { backgroundColor: '#E2E8F0', elevation: 0 }]}>
-            <Text style={[styles.clearIcon, { opacity: 0.5 }]}>🗑️</Text>
+          <View style={[styles.clearBtn, { backgroundColor: '#FAFAFA' }]}>
             <Text style={[styles.clearText, { color: '#94A3B8' }]}>Clear</Text>
           </View>
         )}
-      </View>
+      </ImageBackground>
       <FlatList
         data={logs}
         keyExtractor={(item: any) => item.id.toString()}
         renderItem={renderItem}
         contentContainerStyle={styles.listContainer}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={fetchLogs} colors={['#0D9488']} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={fetchLogs} colors={['#4fbab3']} />}
         initialNumToRender={10}
         maxToRenderPerBatch={10}
         windowSize={5}
@@ -117,38 +114,41 @@ const LogsScreen = () => {
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F8FAFC' },
+  container: { flex: 1, backgroundColor: '#FFFFFF' },
   header: { 
     flexDirection: 'row', 
     justifyContent: 'space-between', 
     alignItems: 'center', 
     paddingHorizontal: 24, 
-    paddingTop: 12, 
-    paddingBottom: 16, 
-    backgroundColor: '#0D9488',
-    borderBottomLeftRadius: 24,
-    borderBottomRightRadius: 24,
+    paddingTop: 16, 
+    paddingBottom: 24, 
+    backgroundColor: '#F0F9F9',
+    borderBottomLeftRadius: 30,
+    borderBottomRightRadius: 30,
     overflow: 'hidden',
-    position: 'relative'
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.03,
+    shadowRadius: 10,
+    elevation: 2,
   },
-  headerDecoration1: { position: 'absolute', width: 250, height: 250, borderRadius: 125, backgroundColor: 'rgba(255, 255, 255, 0.1)', top: -80, right: -80 },
-  headerDecoration2: { position: 'absolute', width: 180, height: 180, borderRadius: 90, backgroundColor: 'rgba(255, 255, 255, 0.08)', top: 40, right: -50 },
-  headerDecoration3: { position: 'absolute', width: 350, height: 350, borderRadius: 175, backgroundColor: 'rgba(255, 255, 255, 0.04)', top: -150, right: 30 },
-  title: { fontSize: 24, fontWeight: '800', color: '#FFFFFF', zIndex: 1 },
-  clearBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', paddingHorizontal: 14, paddingVertical: 6, borderRadius: 20, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.15, shadowRadius: 3, elevation: 3, zIndex: 1 },
-  clearIcon: { fontSize: 16, marginRight: 6 },
-  clearText: { color: '#EF4444', fontWeight: '800', fontSize: 14 },
-  listContainer: { padding: 16, paddingBottom: 100 },
-  logCard: { backgroundColor: '#FFFFFF', padding: 16, borderRadius: 12, marginBottom: 12, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 4, elevation: 1 },
+  headerImage: {
+    opacity: 0.25,
+  },
+  title: { fontSize: 22, fontWeight: '600', color: '#0F172A', textAlign: 'center' },
+  clearBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FAFAFA', paddingHorizontal: 16, paddingVertical: 8, borderRadius: 8, borderWidth: 1, borderColor: '#F1F5F9' },
+  clearText: { color: '#EF4444', fontWeight: '600', fontSize: 13 },
+  listContainer: { padding: 24, paddingBottom: 100 },
+  logCard: { backgroundColor: '#FAFAFA', padding: 16, borderRadius: 8, marginBottom: 12, borderWidth: 1, borderColor: '#F1F5F9' },
   logHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  logTitle: { fontWeight: '700', fontSize: 16, color: '#0F172A', flex: 1 },
-  badge: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, marginLeft: 8 },
-  badgeText: { fontWeight: 'bold', fontSize: 12 },
-  logBody: { color: '#64748B', fontSize: 14, marginBottom: 12, lineHeight: 20 },
+  logTitle: { fontWeight: '700', fontSize: 14, color: '#0F172A', flex: 1, letterSpacing: -0.2 },
+  badge: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 4, marginLeft: 8 },
+  badgeText: { fontWeight: '700', fontSize: 11, letterSpacing: 0.5 },
+  logBody: { color: '#475569', fontSize: 13, marginBottom: 12, lineHeight: 20 },
   logFooter: { flexDirection: 'row', justifyContent: 'space-between' },
-  logMeta: { fontSize: 12, color: '#94A3B8' },
-  emptyContainer: { alignItems: 'center', marginTop: 40 },
-  emptyText: { color: '#94A3B8', fontSize: 16 }
+  logMeta: { fontSize: 11, color: '#94A3B8', fontWeight: '500' },
+  emptyContainer: { alignItems: 'center', marginTop: 60 },
+  emptyText: { color: '#94A3B8', fontSize: 14 }
 });
 
 export default LogsScreen;

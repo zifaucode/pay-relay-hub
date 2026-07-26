@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, Modal, TextInput, Share, Image, NativeModules } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, Modal, TextInput, Share, Image, NativeModules, ImageBackground } from 'react-native';
 import { CustomAlert as Alert } from '../../components/CustomAlert';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getDBConnection } from '../../utils/database';
@@ -149,14 +149,13 @@ const SettingsScreen = ({ navigation }: any) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        {/* Dekorasi Ombak Melengkung */}
-        <View style={styles.headerDecoration1} />
-        <View style={styles.headerDecoration2} />
-        <View style={styles.headerDecoration3} />
-        
+      <ImageBackground 
+        source={require('../../assets/images/header_bg.png')} 
+        style={styles.header}
+        imageStyle={styles.headerImage}
+      >
         <Text style={styles.title}>Setting</Text>
-      </View>
+      </ImageBackground>
 
       <ScrollView contentContainerStyle={styles.scrollContainer} showsVerticalScrollIndicator={false}>
 
@@ -254,42 +253,48 @@ const SettingsScreen = ({ navigation }: any) => {
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F8FAFC' },
+  container: { flex: 1, backgroundColor: '#FFFFFF' },
   header: {
     paddingHorizontal: 24,
-    paddingTop: 12,
-    paddingBottom: 16,
-    backgroundColor: '#0D9488',
-    borderBottomLeftRadius: 24,
-    borderBottomRightRadius: 24,
+    paddingTop: 16,
+    paddingBottom: 24,
+    backgroundColor: '#F0F9F9',
+    borderBottomLeftRadius: 30,
+    borderBottomRightRadius: 30,
     overflow: 'hidden',
-    position: 'relative',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.03,
+    shadowRadius: 10,
+    elevation: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  headerDecoration1: { position: 'absolute', width: 250, height: 250, borderRadius: 125, backgroundColor: 'rgba(255, 255, 255, 0.1)', top: -80, right: -80 },
-  headerDecoration2: { position: 'absolute', width: 180, height: 180, borderRadius: 90, backgroundColor: 'rgba(255, 255, 255, 0.08)', top: 40, right: -50 },
-  headerDecoration3: { position: 'absolute', width: 350, height: 350, borderRadius: 175, backgroundColor: 'rgba(255, 255, 255, 0.04)', top: -150, right: 30 },
-  title: { fontSize: 24, fontWeight: '800', color: '#FFFFFF', zIndex: 1 },
-  scrollContainer: { padding: 20, paddingBottom: 40 },
-  sectionTitle: { fontSize: 13, fontWeight: '700', color: '#94A3B8', marginBottom: 8, marginTop: 16, marginLeft: 16, textTransform: 'uppercase', letterSpacing: 1 },
-  card: { backgroundColor: '#FFFFFF', borderRadius: 16, overflow: 'hidden', borderWidth: 1, borderColor: '#F1F5F9', marginBottom: 16, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 3, elevation: 1 },
+  headerImage: {
+    opacity: 0.25,
+  },
+  title: { fontSize: 22, fontWeight: '600', color: '#0F172A', textAlign: 'center' },
+  scrollContainer: { padding: 24, paddingBottom: 40 },
+  sectionTitle: { fontSize: 12, fontWeight: '700', color: '#64748B', marginBottom: 12, marginTop: 16, textTransform: 'uppercase', letterSpacing: 1 },
+  card: { backgroundColor: '#FFFFFF', borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: '#F1F5F9', marginBottom: 24 },
   menuItem: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 18, paddingHorizontal: 20 },
   menuItemLeft: { flexDirection: 'row', alignItems: 'center' },
-  menuIconImage: { width: 26, height: 26, marginRight: 18, resizeMode: 'contain' },
-  menuText: { fontSize: 16, fontWeight: '500', color: '#334155', letterSpacing: 0.2 },
-  menuArrow: { fontSize: 22, color: '#CBD5E1', fontWeight: 'bold' },
-  divider: { height: 1, backgroundColor: '#F8FAFC', marginLeft: 64 },
-  versionText: { textAlign: 'center', marginTop: 30, fontSize: 13, color: '#94A3B8', fontWeight: '500', letterSpacing: 0.5 },
+  menuIconImage: { width: 24, height: 24, marginRight: 16, resizeMode: 'contain' },
+  menuText: { fontSize: 15, fontWeight: '600', color: '#0F172A' },
+  menuArrow: { fontSize: 20, color: '#94A3B8', fontWeight: 'bold' },
+  divider: { height: 1, backgroundColor: '#F8FAFC', marginLeft: 60 },
+  versionText: { textAlign: 'center', marginTop: 40, fontSize: 12, color: '#94A3B8', fontWeight: '500', letterSpacing: 1 },
 
-  modalOverlay: { flex: 1, backgroundColor: 'rgba(15,23,42,0.6)', justifyContent: 'center', padding: 20 },
-  modalContent: { backgroundColor: '#FFFFFF', borderRadius: 20, padding: 24, shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 8, elevation: 5 },
-  modalTitle: { fontSize: 20, fontWeight: '800', color: '#1E293B', marginBottom: 8 },
-  modalSubtitle: { fontSize: 14, color: '#64748B', marginBottom: 20, lineHeight: 20 },
-  modalInput: { backgroundColor: '#F8FAFC', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 12, height: 160, padding: 16, textAlignVertical: 'top', fontSize: 14, color: '#1E293B', marginBottom: 24, fontFamily: 'monospace' },
+  modalOverlay: { flex: 1, backgroundColor: 'rgba(15,23,42,0.7)', justifyContent: 'center', padding: 24 },
+  modalContent: { backgroundColor: '#FFFFFF', borderRadius: 16, padding: 24 },
+  modalTitle: { fontSize: 18, fontWeight: '800', color: '#0F172A', marginBottom: 8, letterSpacing: -0.3 },
+  modalSubtitle: { fontSize: 13, color: '#64748B', marginBottom: 24, lineHeight: 20 },
+  modalInput: { backgroundColor: '#FAFAFA', borderWidth: 1, borderColor: '#F1F5F9', borderRadius: 8, height: 160, padding: 16, textAlignVertical: 'top', fontSize: 13, color: '#0F172A', marginBottom: 24, fontFamily: 'monospace' },
   modalActions: { flexDirection: 'row', justifyContent: 'flex-end' },
-  modalCancelBtn: { paddingVertical: 10, paddingHorizontal: 16, marginRight: 8 },
-  modalCancelText: { color: '#64748B', fontWeight: '700', fontSize: 15 },
-  modalRestoreBtn: { backgroundColor: '#0D9488', paddingVertical: 10, paddingHorizontal: 20, borderRadius: 10 },
-  modalRestoreText: { color: '#FFFFFF', fontWeight: '700', fontSize: 15 },
+  modalCancelBtn: { paddingVertical: 12, paddingHorizontal: 16, marginRight: 8 },
+  modalCancelText: { color: '#64748B', fontWeight: '600', fontSize: 14 },
+  modalRestoreBtn: { backgroundColor: '#4fbab3', paddingVertical: 12, paddingHorizontal: 24, borderRadius: 8 },
+  modalRestoreText: { color: '#FFFFFF', fontWeight: '700', fontSize: 14 },
 });
 
 export default SettingsScreen;
