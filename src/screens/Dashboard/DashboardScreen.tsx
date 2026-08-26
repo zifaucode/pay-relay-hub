@@ -17,6 +17,15 @@ const DashboardScreen = ({ navigation }: any) => {
     try {
       await initDB(); // Pastikan tabel selalu dibuat sebelum kita melakukan query
       const url = await AsyncStorage.getItem('@webhook_url');
+      const wsUrl = await AsyncStorage.getItem('@websocket_url');
+      const isWs = await AsyncStorage.getItem('@enable_websocket');
+
+      let endpointDisplay = url || '';
+      if (isWs === 'true' && wsUrl) {
+        endpointDisplay = endpointDisplay ? `${endpointDisplay} | WS: ${wsUrl}` : `WS: ${wsUrl}`;
+      }
+      if (!endpointDisplay) endpointDisplay = 'Belum dikonfigurasi';
+
       const db = await getDBConnection();
       
       // Total Sukses (Semua waktu)
@@ -30,7 +39,7 @@ const DashboardScreen = ({ navigation }: any) => {
       setStats({
         totalSukses: totalSukses.toString(),
         totalDiteruskan: totalHariIni.toString(),
-        webhookUrl: url || 'Belum dikonfigurasi'
+        webhookUrl: endpointDisplay
       });
 
       // Ambil 3 riwayat terbaru

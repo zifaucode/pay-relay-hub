@@ -86,7 +86,12 @@ const SettingsScreen = ({ navigation }: any) => {
       const config = {
         targetPackage: await AsyncStorage.getItem('@target_package'),
         webhookUrl: await AsyncStorage.getItem('@webhook_url'),
-        customHeaders: await AsyncStorage.getItem('@custom_headers')
+        httpMethod: await AsyncStorage.getItem('@http_method'),
+        customHeaders: await AsyncStorage.getItem('@custom_headers'),
+        payloadTemplate: await AsyncStorage.getItem('@payload_template'),
+        websocketUrl: await AsyncStorage.getItem('@websocket_url'),
+        enableWebsocket: await AsyncStorage.getItem('@enable_websocket'),
+        enableWebhook: await AsyncStorage.getItem('@enable_webhook'),
       };
 
       const backupObj = {
@@ -123,7 +128,12 @@ const SettingsScreen = ({ navigation }: any) => {
       if (data.config) {
         if (data.config.targetPackage) await AsyncStorage.setItem('@target_package', data.config.targetPackage);
         if (data.config.webhookUrl) await AsyncStorage.setItem('@webhook_url', data.config.webhookUrl);
+        if (data.config.httpMethod) await AsyncStorage.setItem('@http_method', data.config.httpMethod);
         if (data.config.customHeaders) await AsyncStorage.setItem('@custom_headers', data.config.customHeaders);
+        if (data.config.payloadTemplate) await AsyncStorage.setItem('@payload_template', data.config.payloadTemplate);
+        if (data.config.websocketUrl) await AsyncStorage.setItem('@websocket_url', data.config.websocketUrl);
+        if (data.config.enableWebsocket) await AsyncStorage.setItem('@enable_websocket', data.config.enableWebsocket);
+        if (data.config.enableWebhook) await AsyncStorage.setItem('@enable_webhook', data.config.enableWebhook);
       }
 
       // Restore Logs
@@ -133,8 +143,8 @@ const SettingsScreen = ({ navigation }: any) => {
 
         for (const log of data.logs) {
           await db.executeSql(
-            'INSERT INTO logs (package_name, title, text, http_status, response_body, created_at) VALUES (?, ?, ?, ?, ?, ?)',
-            [log.package_name, log.title, log.text, log.http_status, log.response_body, log.created_at]
+            'INSERT INTO logs (package_name, title, body, webhook_url, http_status, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+            [log.package_name, log.title, log.body || log.text || '', log.webhook_url || 'Restored', log.http_status || 200, log.created_at || new Date().toISOString()]
           );
         }
       }

@@ -95,6 +95,7 @@ const styles = StyleSheet.create({
   message: { fontSize: 14, color: '#64748B', textAlign: 'center', marginBottom: 28, lineHeight: 22 },
   buttonContainer: { flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: 12, width: '100%' },
   button: { paddingVertical: 14, paddingHorizontal: 20, borderRadius: 8, minWidth: 100, alignItems: 'center', justifyContent: 'center' },
+  buttonText: { fontSize: 14 },
   buttonStacked: { width: '100%' },
   buttonHalf: { flex: 1 },
   primaryButton: { backgroundColor: '#4fbab3' },
